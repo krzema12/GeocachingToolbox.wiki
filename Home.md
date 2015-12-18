@@ -1,4 +1,4 @@
-If you want to start contributing to the project, it's a good place to start.
+If you want to contribute to the project, it's a good place to start.
 
 ## What it's all about
 Very briefly: we want to create a powerful .NET library for easy interfacing various geocaching services.
