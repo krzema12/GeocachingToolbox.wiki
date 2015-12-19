@@ -1,13 +1,13 @@
 The project is really young - the code needs to be cleaned up, some things rethought or redesigned. Here are some things to consider in terms of redesigning and refactoring.
 
-* Calling some methods of `Client` requires stating a method template argument. E.g `client.GetGeocacheDetails<GCGeocache>(newestFoundCache);` instead of just `client.GetGeocacheDetails(newestFoundCache);`. The point was to enforce these methods to return object of proper types. Currently there's an abstract class called `Client` and two classes inheriting from it: `GCClient` and `OCClient`. I wanted `GetGeocacheDetails(...)` of each concrete class to return objects of types corresponding to the particular geocaching service, so `OCClient.GetGeocacheDetails(...)` should return `OCGeocache` instead of just an abstract `Geocache`. I didn't want to use casting where the function is used, hence such solution. There's probably a cleaner solution to this issue.
+* Calls to service clients need generic method parameters [(issue #1)](/krzema12/GeocachingToolbox/issues/1)
 
-* The clients (classes deriving from `Client`) are now god objects - they contain a lot of logic and are unreadable. They should be probably divided into several smaller classes, maybe one per operation. The interface of the classes should, however, stay the same. What we want to keep is this ease and clarity of calling functions, like: `client.DoSomethingWith(geocache)`.
+* Refactor client classes, divide into smaller classes [(issue #2)](/krzema12/GeocachingToolbox/issues/2)
 
-* Looking at simple objects like `Geocaching` or `Log`, they are *now* meant just to store information and basically do nothing else. It should be rethought if they should stay this way. Also, an assumption is sometimes made that if a given field is not fetched from the geocaching service, it's set to `null`. One should consider the whole concept of partial fetching of some objects - how it should be indicated and handled. This situation occurs mainly for Geocaching.com when we often have access to limited set of information e.g. about a geocache and any details can be downloaded only after opening the geocache's details page.
+* Rethink fetching data form services and representing it as objects [(issue #3)](/krzema12/GeocachingToolbox/issues/3)
 
-* For Opencaching's client, there's now a simple implementation of an access token store (`AccessTokenStore`) that takes care of remembering user tokens once he authenticated himself successfully. It's now just one store per all `OCClient`s so it doesn't let multiple clients to work on different accounts. It's also not safe as the tokens are not encrypted, and probably they should be.
+* Redesign access token store for Opencaching [(issue #4)](/krzema12/GeocachingToolbox/issues/4)
 
-* Some entities are defined as abstract classes, and interfaces seem to be a better choice. `Client` class is the main candidate to take into consideration. However, I'd stay with abstract classes when talking about simple classes for storing data, like `Geocache` or `Log`.
+* Refactor whole code to use interfaces instead of abstract classes, where better [(issue #5)](/krzema12/GeocachingToolbox/issues/5)
 
-* All methods are now synchronous (blocking). One should consider creating an asynchronous counterpart of all client interfaces or just replace all synchronous ones with asynchronous. However, I think that the existence of sync calls is a good thing as it makes it simpler to use the library by the less advanced users.
+* Add asynchronous API [(issue #6)](/krzema12/GeocachingToolbox/issues/6)
